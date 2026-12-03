@@ -2,7 +2,9 @@
 
 Proyecto final de Paradigmas y Técnicas de Programación · 3º IMAT · Curso 2026-2027
 
-**Autoras:** Lola Mancebo Olivares y Pilar Pérez Hernández · 
+**Autoras:** Lola Mancebo Olivares y Pilar Pérez Hernández
+
+**Repositorio:** https://github.com/lolamanceboo/EscapeBot
 
 ## Descripción
 
