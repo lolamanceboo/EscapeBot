@@ -20,25 +20,32 @@ public class HUDController : MonoBehaviour
     private int activatedObjectives;
     private bool executing;
 
+    [Header("Iconos del programa")]
+    [SerializeField] private Sprite iconForward;
+    [SerializeField] private Sprite iconTurnLeft;
+    [SerializeField] private Sprite iconTurnRight;
+    [SerializeField] private Sprite iconWait;
+    [SerializeField] private Sprite iconActivate;
+
     private void Awake()
     {
         game = FindFirstObjectByType<GameManager>();
 
         // Buscamos los elementos por su nombre dentro del HUD
-        btnForward    = FindButton("BottomBar/CommandButtons/BtnForward");
-        btnTurnLeft   = FindButton("BottomBar/CommandButtons/BtnTurnLeft");
-        btnTurnRight  = FindButton("BottomBar/CommandButtons/BtnTurnRight");
-        btnWait       = FindButton("BottomBar/CommandButtons/BtnWait");
-        btnActivate   = FindButton("BottomBar/CommandButtons/BtnActivate");
+        btnForward = FindButton("BottomBar/CommandButtons/BtnForward");
+        btnTurnLeft = FindButton("BottomBar/CommandButtons/BtnTurnLeft");
+        btnTurnRight = FindButton("BottomBar/CommandButtons/BtnTurnRight");
+        btnWait = FindButton("BottomBar/CommandButtons/BtnWait");
+        btnActivate = FindButton("BottomBar/CommandButtons/BtnActivate");
         btnRemoveLast = FindButton("BottomBar/ControlButtons/BtnRemoveLast");
-        btnClear      = FindButton("BottomBar/ControlButtons/BtnClear");
-        btnExecute    = FindButton("BottomBar/ControlButtons/BtnExecute");
+        btnClear = FindButton("BottomBar/ControlButtons/BtnClear");
+        btnExecute = FindButton("BottomBar/ControlButtons/BtnExecute");
 
-        levelText      = transform.Find("TopBar/LevelText");
+        levelText = transform.Find("TopBar/LevelText");
         objectivesText = transform.Find("TopBar/ObjectivesText");
-        counterText    = transform.Find("ProgramPanel/CounterText");
-        executeLabel   = btnExecute.transform.Find("Text");
-        programList    = (RectTransform)transform.Find("ProgramPanel/ProgramList");
+        counterText = transform.Find("ProgramPanel/CounterText");
+        executeLabel = btnExecute.transform.Find("Text");
+        programList = (RectTransform)transform.Find("ProgramPanel/ProgramList");
 
         // El primer ejemplo de la lista sirve de plantilla; el resto se borran
         itemTemplate = programList.GetChild(0).gameObject;
@@ -148,7 +155,7 @@ public class HUDController : MonoBehaviour
         SetText(objectivesText, "Objetivos " + activatedObjectives + "/" + totalObjectives);
     }
 
-    // Vuelve a dibujar la lista del programa
+    // Vuelve a dibujar el programa: una casilla con icono por instrucción
     private void RefreshProgram()
     {
         foreach (GameObject item in items) Destroy(item);
@@ -156,17 +163,11 @@ public class HUDController : MonoBehaviour
 
         CommandQueue queue = game.Context.Queue;
 
-        // Si hay muchas instrucciones, las hacemos más bajitas para que quepan
-        float spacing = 8f;
-        float available = programList.rect.height;
-        float height = Mathf.Min(46f, (available - spacing * (queue.Count - 1)) / Mathf.Max(queue.Count, 1));
-
         for (int i = 0; i < queue.Count; i++)
         {
             GameObject item = Instantiate(itemTemplate, programList);
             item.SetActive(true);
-            item.GetComponent<LayoutElement>().preferredHeight = height;
-            SetText(item.transform.Find("Text"), (i + 1) + ".  " + queue.Commands[i].Name);
+            item.transform.Find("Icon").GetComponent<Image>().sprite = IconFor(queue.Commands[i]);
 
             // La instrucción que se acaba de ejecutar sale resaltada
             if (executing && i == queue.CurrentIndex - 1)
@@ -176,6 +177,16 @@ public class HUDController : MonoBehaviour
         }
 
         SetText(counterText, queue.Count + " / " + queue.MaxInstructions);
+    }
+
+    // Elige el icono según el tipo de comando
+    private Sprite IconFor(ICommand command)
+    {
+        if (command is MoveForwardCommand) return iconForward;
+        if (command is TurnLeftCommand) return iconTurnLeft;
+        if (command is TurnRightCommand) return iconTurnRight;
+        if (command is WaitCommand) return iconWait;
+        return iconActivate;
     }
 
     // ---------- Ayudas ----------

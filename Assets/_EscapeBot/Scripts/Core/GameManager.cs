@@ -12,12 +12,14 @@ public class GameManager : MonoBehaviour
     // # pared   . suelo   O objetivo   E salida   R robot (empieza mirando al norte)
     private readonly string[] testLayout =
     {
-        "......",
-        ".#..O.",
-        ".#.##.",
-        "..O...",
-        "##..#.",
-        "R...#E",
+    "##....##",
+    "#..O#..#",
+    "..#...#.",
+    ".##.##..",
+    "...O...#",
+    "#.#.##.O",
+    "..#.....",
+    "R...##.E",
     };
 
     public GameStateMachine StateMachine { get; private set; }
