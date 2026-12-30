@@ -45,6 +45,9 @@ public class BoardModel
         return count;
     }
 
+    // Los láseres pasan 2 turnos apagados y 2 encendidos (encendidos en los turnos 2-3, 6-7, 10-11...)
+    public static bool IsLaserOn(int tick) => tick % 4 >= 2;
+
     // ¿Hay una pared entre a y b? Recorre la línea recta entre las dos casillas
     // (algoritmo de Bresenham) y mira las casillas intermedias.
     public bool HasLineOfSight(Vector2Int a, Vector2Int b)
@@ -71,7 +74,7 @@ public class BoardModel
     }
 
     // Crea un tablero a partir de un mapa de texto (la primera fila es la de arriba).
-    // # pared   . suelo   O objetivo   E salida   R inicio del robot
+    // # pared   . suelo   O objetivo   E salida   L láser   R inicio del robot
     public static BoardModel FromLayout(string[] layout, out Vector2Int robotStart)
     {
         int height = layout.Length;
@@ -89,8 +92,9 @@ public class BoardModel
                     case '#': types[x, y] = CellType.Wall; break;
                     case 'O': types[x, y] = CellType.Objective; break;
                     case 'E': types[x, y] = CellType.Exit; break;
+                    case 'L': types[x, y] = CellType.Laser; break;
                     case 'R': types[x, y] = CellType.Floor; robotStart = new Vector2Int(x, y); break;
-                    default:  types[x, y] = CellType.Floor; break;
+                    default: types[x, y] = CellType.Floor; break;
                 }
             }
 

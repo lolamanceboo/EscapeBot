@@ -5,7 +5,8 @@ using UnityEngine;
 // 1. el robot ejecuta su siguiente instrucción
 // 2. cada dron percibe, decide y se mueve como mucho una casilla
 // 3. se comprueban las capturas
-// 4. si no hay captura, se comprueba victoria o fin de instrucciones
+// 4. si el robot está en un láser encendido, pierde
+// 5. si no, se comprueba victoria o fin de instrucciones
 public class SimulationEngine
 {
     private readonly SimulationContext context;
@@ -63,7 +64,15 @@ public class SimulationEngine
             return TickResult.Defeat;
         }
 
-        // 4. Fin de partida
+        // 4. Láser: si el robot está en un láser encendido, pierde
+        bool onLaser = board.GetCell(robot.Position).Type == CellType.Laser;
+        if (onLaser && BoardModel.IsLaserOn(Tick))
+        {
+            GameEvents.OnLevelLost?.Invoke("¡Te ha alcanzado el láser!");
+            return TickResult.Defeat;
+        }
+
+        // 5. Fin de partida
         return CheckEndOfGame();
     }
 
