@@ -1726,7 +1726,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: b3669d36b2dabc741abb7b4751777ed1, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a95dbdebbcc3dc541ae6d4bcd9f7c5e7, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2037,7 +2037,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Activar
+  m_Text: Recoger
 --- !u!222 &725904580
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -3419,10 +3419,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoardView
   floorPrefab: {fileID: 8277047987585554730, guid: ce5b2c4cb2d6a3a498c649d5179e9cb5, type: 3}
   wallPrefab: {fileID: 6144537866049329310, guid: cc87ea060fa43534fb2b2daa8493ce33, type: 3}
-  objectivePrefab: {fileID: 7024532528611027503, guid: 44bf1059d50112742a4dc03a88207762, type: 3}
+  objectivePrefab: {fileID: 4926766613744843756, guid: 78e6388b0a802fb40bbcc0f3881c16e7, type: 3}
   exitPrefab: {fileID: 1408739060903439817, guid: c266cf1b8d0a18f4cabf46d791eff8d6, type: 3}
   laserPrefab: {fileID: 685222724054237954, guid: 4b0d405ffb8ba3b4c8b4078edc68cf5e, type: 3}
-  activatedColor: {r: 0.25, g: 0.3, b: 0.35, a: 1}
+  exitClosedMaterial: {fileID: 2100000, guid: 9b1735d6f85b34f498403df3ccc1401f, type: 2}
 --- !u!4 &1480359412
 Transform:
   m_ObjectHideFlags: 0

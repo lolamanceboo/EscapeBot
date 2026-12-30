@@ -10,10 +10,16 @@ public class BoardView : MonoBehaviour
     [SerializeField] private GameObject objectivePrefab;
     [SerializeField] private GameObject exitPrefab;
     [SerializeField] private GameObject laserPrefab;
-    [SerializeField] private Color activatedColor = new Color(0.25f, 0.3f, 0.35f);
+    [SerializeField] private Material exitClosedMaterial;   // la salida mientras quedan pilas
 
-    // Casillas objetivo dibujadas, para cambiarles el color al activarlas
-    private readonly Dictionary<Vector2Int, Renderer> objectives = new Dictionary<Vector2Int, Renderer>();
+    private BoardModel board;
+
+    // Las pilas de cada casilla objetivo, para esconderlas al recogerlas
+    private readonly Dictionary<Vector2Int, GameObject> batteries = new Dictionary<Vector2Int, GameObject>();
+
+    // La salida: empieza cerrada y se abre al recoger todas las pilas
+    private Renderer exitRenderer;
+    private Material exitOpenMaterial;
 
     // Rayos de los láseres, para encenderlos y apagarlos cada turno
     private readonly List<GameObject> beams = new List<GameObject>();
@@ -37,10 +43,10 @@ public class BoardView : MonoBehaviour
         // Borra el tablero anterior
         for (int i = transform.childCount - 1; i >= 0; i--)
             Destroy(transform.GetChild(i).gameObject);
-        objectives.Clear();
+        batteries.Clear();
         beams.Clear();
 
-        BoardModel board = ctx.Board;
+        board = ctx.Board;
         for (int x = 0; x < board.Width; x++)
             for (int y = 0; y < board.Height; y++)
             {
@@ -53,19 +59,23 @@ public class BoardView : MonoBehaviour
                 if (type == CellType.Wall) pos.y = -0.1f + wallPrefab.transform.localScale.y / 2f;
 
                 GameObject tile = Instantiate(prefab, pos, Quaternion.identity, transform);
-                if (type == CellType.Objective) objectives[cell] = tile.GetComponent<Renderer>();
+                if (type == CellType.Objective) batteries[cell] = tile.transform.Find("Battery").gameObject;
+                if (type == CellType.Exit) exitRenderer = tile.GetComponent<Renderer>();
                 if (type == CellType.Laser) beams.Add(tile.transform.Find("Beam").gameObject);
             }
 
         ShowLasers(0);   // al empezar (turno 0) los láseres están apagados
+
+        // La salida empieza cerrada (si el nivel tiene pilas)
+        exitOpenMaterial = exitRenderer.sharedMaterial;
+        if (board.PendingObjectives() > 0) exitRenderer.sharedMaterial = exitClosedMaterial;
     }
 
-    // El objetivo activado se apaga
+    // Al recoger una pila, desaparece; si era la última, se abre la salida
     private void HandleObjectiveActivated(Vector2Int cell)
     {
-        if (!objectives.TryGetValue(cell, out Renderer r)) return;
-        r.material.color = activatedColor;
-        r.material.DisableKeyword("_EMISSION");
+        if (batteries.TryGetValue(cell, out GameObject battery)) battery.SetActive(false);
+        if (board.PendingObjectives() == 0) exitRenderer.sharedMaterial = exitOpenMaterial;
     }
 
     // Enciende o apaga los rayos según el turno (la regla está en BoardModel)
