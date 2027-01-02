@@ -3423,6 +3423,9 @@ MonoBehaviour:
   exitPrefab: {fileID: 1408739060903439817, guid: c266cf1b8d0a18f4cabf46d791eff8d6, type: 3}
   laserPrefab: {fileID: 685222724054237954, guid: 4b0d405ffb8ba3b4c8b4078edc68cf5e, type: 3}
   exitClosedMaterial: {fileID: 2100000, guid: 9b1735d6f85b34f498403df3ccc1401f, type: 2}
+  dropHeight: 6
+  dropTime: 0.7
+  dropDelay: 0.08
 --- !u!4 &1480359412
 Transform:
   m_ObjectHideFlags: 0
