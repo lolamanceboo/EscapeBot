@@ -93,7 +93,11 @@ public class DroneModel
     // Actualiza el estado y le pide el movimiento a la estrategia de ese estado
     public GridAction Act(SimulationContext ctx)
     {
-        if (stateMachine.Update(this)) GameEvents.OnDroneStateChanged?.Invoke(this);
+        if (stateMachine.Update(this))
+        {
+            GameEvents.OnDroneStateChanged?.Invoke(this);
+            if (State == EnemyState.Chase) GameEvents.OnRobotSpotted?.Invoke(this);   // empieza a perseguirlo
+        }
 
         turn++;
         if (turn % TurnsPerMove != 0) return GridAction.Stay;   // el predictor descansa un turno
