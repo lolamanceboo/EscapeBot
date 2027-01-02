@@ -1,7 +1,7 @@
 // Activa la casilla objetivo en la que está el robot. En otra casilla no hace nada.
 public class ActivateCommand : ICommand
 {
-    public string Name => "Activar";
+    public string Name => "Recoger";
 
     public CommandResult Apply(RobotModel robot, BoardModel board)
     {

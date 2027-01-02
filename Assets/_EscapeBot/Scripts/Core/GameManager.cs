@@ -6,18 +6,20 @@ public class GameManager : MonoBehaviour
 {
     [SerializeField] private float stepDuration = 0.4f;   // segundos por turno
     [SerializeField] private string levelName = "Nivel 1 · Primer protocolo";
-    [SerializeField] private int maxInstructions = 20;
+    [SerializeField] private int maxInstructions = 36;
 
     // Nivel de prueba hasta que estén los LevelDefinition (Pilar).
-    // # pared   . suelo   O objetivo   E salida   R robot (empieza mirando al norte)
+    // # pared   . suelo   O objetivo   E salida   L láser   R robot (empieza mirando al norte)
     private readonly string[] testLayout =
     {
-        "......",
-        ".#..O.",
-        ".#.##.",
-        "..O...",
-        "##..#.",
-        "R...#E",
+        "##....##",
+        "#..O#..#",
+        "..#L..#.",
+        ".##.##..",
+        "...O...#",
+        "#.#.##.O",
+        "..#.....",
+        "R.L.##.E",
     };
 
     public GameStateMachine StateMachine { get; private set; }

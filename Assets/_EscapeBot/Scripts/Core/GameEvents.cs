@@ -17,7 +17,11 @@ public static class GameEvents
     public static Action<DroneModel> OnDroneMoved;           // un dron se ha movido
     public static Action<DroneModel> OnDroneStateChanged;    // un dron ha cambiado de estado (Pilar)
 
+    public static Action<DroneModel> OnRobotSpotted;         // un dron ha visto al robot y empieza a perseguirlo (Pilar)
     public static Action OnRobotCaptured;                    // derrota por captura
+    public static Action OnRobotFell;                        // derrota: se ha caído del tablero
+    public static Action OnRobotBurned;                      // derrota: le ha dado un láser
     public static Action<int> OnLevelWon;                    // victoria (turnos usados)
     public static Action<string> OnLevelLost;                // derrota por otro motivo
 }
+

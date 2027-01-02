@@ -2,10 +2,11 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // Motor de turnos. Un Step() = un turno completo:
-// 1. el robot ejecuta su siguiente instrucción
+// 1. el robot ejecuta su siguiente instrucción (si se sale del tablero, pierde)
 // 2. cada dron percibe, decide y se mueve como mucho una casilla
 // 3. se comprueban las capturas
-// 4. si no hay captura, se comprueba victoria o fin de instrucciones
+// 4. si el robot está en un láser encendido, pierde
+// 5. si no, se comprueba victoria o fin de instrucciones
 public class SimulationEngine
 {
     private readonly SimulationContext context;
@@ -33,6 +34,12 @@ public class SimulationEngine
             else if (result == CommandResult.Turned) GameEvents.OnRobotRotated?.Invoke(robot.Facing);
             else if (result == CommandResult.Blocked) GameEvents.OnRobotBlocked?.Invoke();
             else if (result == CommandResult.Activated) GameEvents.OnObjectiveActivated?.Invoke(robot.Position);
+            else if (result == CommandResult.Fell)
+            {
+                GameEvents.OnRobotFell?.Invoke();
+                GameEvents.OnLevelLost?.Invoke("¡Te has caído del tablero!");
+                return TickResult.Defeat;
+            }
         }
 
         // 2. Drones (guardamos dónde estaban para detectar cruces)
@@ -63,7 +70,16 @@ public class SimulationEngine
             return TickResult.Defeat;
         }
 
-        // 4. Fin de partida
+        // 4. Láser: si el robot está en un láser encendido, pierde
+        bool onLaser = board.GetCell(robot.Position).Type == CellType.Laser;
+        if (onLaser && BoardModel.IsLaserOn(Tick))
+        {
+            GameEvents.OnRobotBurned?.Invoke();
+            GameEvents.OnLevelLost?.Invoke("¡Te ha alcanzado el láser!");
+            return TickResult.Defeat;
+        }
+
+        // 5. Fin de partida
         return CheckEndOfGame();
     }
 
