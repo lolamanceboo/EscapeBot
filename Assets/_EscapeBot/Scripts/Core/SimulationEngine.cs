@@ -67,7 +67,8 @@ public class SimulationEngine
         return CheckEndOfGame();
     }
 
-    // Captura si acaban en la misma casilla o si se cruzan (intercambian posiciones)
+    // Captura si acaban en la misma casilla, si se cruzan (intercambian posiciones)
+    // o si el robot entra en la zona de visión de un patrullero
     private bool ResolveCaptures(Vector2Int robotBefore, List<Vector2Int> dronesBefore)
     {
         Vector2Int robotNow = context.Robot.Position;
@@ -76,6 +77,7 @@ public class SimulationEngine
             Vector2Int droneNow = context.Drones[i].Position;
             if (droneNow == robotNow) return true;
             if (droneNow == robotBefore && dronesBefore[i] == robotNow) return true;
+            if (context.Drones[i].CapturesBySight(context)) return true;
         }
         return false;
     }
